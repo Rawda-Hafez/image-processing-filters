@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CS303 Vision Lab — Image Processing Studio</title>
+    <link rel="stylesheet" href="/static/styles.css?v=4" />
+  </head>
+  <body data-theme="dark">
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Animated Welcome Overlay (Typewriter + Voice Greeting) -->
+    <div class="welcome-overlay" id="welcome-overlay">
+      <div class="welcome-card" id="welcome-card">
+        <div class="welcome-orb">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+          </svg>
+        </div>
+        <h2 class="welcome-title"><span id="welcome-title-text"></span><span class="type-caret" id="caret-title">|</span></h2>
+        <p class="welcome-sub"><span id="welcome-sub-text"></span><span class="type-caret hidden" id="caret-sub">|</span></p>
+        <div class="welcome-actions">
+          <button class="btn-pill primary welcome-btn" id="btn-welcome-enter" type="button">
+            Enter Studio ✨
+          </button>
+          <span class="welcome-hint" id="welcome-voice-hint">Click to hear greeting &amp; begin</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-shell">
+      <!-- ================= TOP STUDIO BAR ================= -->
+      <header class="studio-header">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3.5"></circle>
+              <path d="M12 3l3 5.5M20.5 9l-6 .5M19 18l-4.5-4M12 21l-3-5.5M3.5 15l6-.5M5 6l4.5 4"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>CS303 Vision Lab</h1>
+            <span>Digital Image Processing Studio</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <input type="file" id="primary-upload" class="hidden" accept="image/*" />
+          <input type="file" id="secondary-upload" class="hidden" accept="image/*" />
+
+          <button class="btn-pill primary" id="btn-upload-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Upload Image
+          </button>
+
+          <button class="btn-pill" id="btn-open-camera" title="Open Camera &amp; Capture Photo">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            Camera
+          </button>
+
+          <select class="select-pill" id="sample-select" title="Load Built-In Sample">
+            <option value="">Load Lab Sample...</option>
+            <option value="chelsea">Chelsea (RGB)</option>
+            <option value="camera">Camera (Grayscale)</option>
+            <option value="coins">Coins (Grayscale)</option>
+            <option value="horse">Horse (Binary)</option>
+            <option value="coffee">Coffee (RGB)</option>
+            <option value="astronaut">Astronaut (RGB)</option>
+            <option value="moon">Moon (Grayscale)</option>
+            <option value="demo_binary">Lab 7x7 Binary '3'</option>
+            <option value="demo_grayscale">Lab 7x7 Gray '3'</option>
+            <option value="demo_rgb">Lab 7x7 RGB '3'</option>
+          </select>
+
+          <button class="icon-btn" id="btn-greet-voice" title="Replay Voice Greeting">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="btn-theme" title="Toggle Dark / Light Studio Theme">
+            <svg id="icon-theme" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button class="icon-btn" id="btn-fullscreen" title="Toggle Fullscreen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ================= 3-COLUMN WORKBENCH ================= -->
+      <div class="workbench">
+        <!-- LEFT: FILTER LIBRARY -->
+        <aside class="panel">
+          <div class="panel-head">
+            <div class="panel-title-row">
+              <span class="panel-title">Technique Library</span>
+              <span class="cat-badge">8 Modules</span>
+            </div>
+            <input type="text" id="filter-search" class="search-box" placeholder="Search filter (e.g. otsu, median, floyd)..." />
+            <div class="segmented" title="Choose whether filters stack sequentially or preview directly on original">
+              <button class="seg-btn active" id="mode-chain">Chain Filters</button>
+              <button class="seg-btn" id="mode-single">Single on Original</button>
+            </div>
+          </div>
+
+          <div class="filter-scroll" id="filter-library">
+            <!-- Populated cleanly by app.js -->
+          </div>
+        </aside>
+
+        <!-- CENTER: INTERACTIVE MIRROR VIEWPORT -->
+        <main class="panel viewport-panel">
+          <div class="viewport-toolbar">
+            <div class="pipeline-strip" id="pipeline-strip">
+              <span class="pipe-chip">No Image Loaded</span>
+            </div>
+
+            <div class="toolbar-controls">
+              <div class="segmented tri" style="width: 132px; flex-shrink: 0;" title="Zoom Level">
+                <button class="seg-btn active" data-zoom="1">Fit</button>
+                <button class="seg-btn" data-zoom="2">2×</button>
+                <button class="seg-btn" data-zoom="4">4×</button>
+              </div>
+              <div class="segmented tri" style="width: 246px; flex-shrink: 0;">
+                <button class="seg-btn active" data-view="split">Split Slider</button>
+                <button class="seg-btn" data-view="side">Side-by-Side</button>
+                <button class="seg-btn" data-view="output">Output Only</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mirror-stage" id="mirror-stage">
+            <div class="loader-overlay" id="loader">
+              <div class="loader-ring"></div>
+              <span style="font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;">PROCESSING...</span>
+            </div>
+
+            <!-- Empty Dropzone -->
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <h2>Upload Your Image</h2>
+              <p>Click here or drag &amp; drop any PNG, JPG, BMP, or TIFF image to start applying filters.</p>
+              <div class="dropzone-sample-row">
+                <button class="btn-pill primary" type="button" id="btn-drop-upload">Choose File</button>
+                <button class="btn-pill" type="button" id="btn-drop-camera">Open Camera</button>
+                <button class="btn-pill" type="button" id="btn-quick-chelsea">Try Chelsea Cat</button>
+                <button class="btn-pill" type="button" id="btn-quick-camera">Try Camera</button>
+              </div>
+            </div>
+
+            <!-- Interactive Split Comparison View -->
+            <div class="compare-box" id="compare-box" style="display: none;">
+              <span class="split-tag left" id="tag-before">Before</span>
+              <span class="split-tag right" id="tag-after">After</span>
+              <img id="img-orig" alt="Original Image" />
+              <img id="img-filtered" alt="Processed Image" style="clip-path: inset(0 0 0 50%);" />
+              <div class="split-line hidden" id="split-line">
+                <div class="split-knob">⇄</div>
+              </div>
+            </div>
+
+            <!-- Side-by-Side Comparison View -->
+            <div class="side-box" id="side-box" style="display: none;">
+              <div class="side-card">
+                <span>Original / Input</span>
+                <img id="side-orig" alt="Input" />
+              </div>
+              <div class="side-card">
+                <span id="side-out-title">Processed Output</span>
+                <img id="side-out" alt="Output" />
+              </div>
+            </div>
+
+            <!-- 2x2 Quad View (All 3 RGB Channels) -->
+            <div class="quad-box" id="quad-box" style="display: none;">
+              <div class="side-card"><span id="quad-t0">Original RGB</span><img id="quad-i0" alt="Original RGB" /></div>
+              <div class="side-card"><span id="quad-t1">Red Channel</span><img id="quad-i1" alt="Red Channel" /></div>
+              <div class="side-card"><span id="quad-t2">Green Channel</span><img id="quad-i2" alt="Green Channel" /></div>
+              <div class="side-card"><span id="quad-t3">Blue Channel</span><img id="quad-i3" alt="Blue Channel" /></div>
+            </div>
+          </div>
+
+          <!-- Pixel Inspector Telemetry Strip -->
+          <div class="pixel-bar" id="pixel-readout">
+            <span>Pixel Inspector: Move cursor over image to inspect (x, y) &amp; RGB values</span>
+          </div>
+
+          <!-- Arrow Stepper Bar (◀ Step Back | Filter Indicator | Next Filter ▶) -->
+          <div class="step-nav-bar">
+            <button class="btn-pill arrow-btn" id="btn-step-back" title="Go Back One Step (Left Arrow)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              Step Back
+            </button>
+
+            <div class="step-status-pill" id="step-nav-status">
+              <span class="step-index" id="step-index-badge">00 / 37</span>
+              <span class="step-name" id="step-name-badge">Ready — Click ▶ for Next Filter</span>
+            </div>
+
+            <div class="step-right-btns">
+              <button class="icon-btn" id="btn-redo" title="Redo Undone Step">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polyline points="15 14 20 9 15 4"></polyline>
+                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"></path>
+                </svg>
+              </button>
+              <button class="btn-pill primary arrow-btn" id="btn-step-next" title="Apply Next Filter (Right Arrow)">
+                Next Filter
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <!-- RIGHT: PARAMETERS, HISTOGRAM & TELEMETRY -->
+        <aside class="panel">
+          <div class="panel-head">
+            <div class="panel-title-row">
+              <span class="panel-title">Inspector &amp; Controls</span>
+              <span class="cat-badge" id="active-op-badge">Ready</span>
+            </div>
+          </div>
+
+          <div class="inspector-scroll">
+            <div class="insp-card">
+              <span class="insp-label" id="insp-title">Select a Technique</span>
+              <p class="op-formula" id="insp-desc">
+                Upload an image on the left or center, then pick any filter from the 8 lab categories to adjust its parameters live.
+              </p>
+              <div class="formula-box hidden" id="formula-box">
+                <div class="formula-eq" id="insp-formula"></div>
+                <div class="formula-tip" id="insp-tip"></div>
+              </div>
+              <div id="dynamic-params"></div>
+              <div class="kernel-box hidden" id="kernel-box">
+                <span class="kernel-title" id="kernel-title">Kernel Matrix</span>
+                <div class="kernel-grid" id="kernel-grid"></div>
+              </div>
+            </div>
+
+            <div class="insp-card">
+              <div class="panel-title-row">
+                <span class="insp-label">Intensity Histogram</span>
+                <span style="font-size: 0.64rem; color: var(--text-muted);" id="hist-mode-lbl">256 Bins</span>
+              </div>
+              <div class="segmented" style="height: 28px;">
+                <button class="seg-btn active" data-hist="single">Output Only</button>
+                <button class="seg-btn" data-hist="dual">Before vs After</button>
+              </div>
+              <canvas id="hist-canvas" width="280" height="145"></canvas>
+            </div>
+
+            <div class="insp-card">
+              <span class="insp-label">Image Metrics</span>
+              <div class="metrics-grid">
+                <div class="metric-box">
+                  <span class="m-lbl">Resolution</span>
+                  <span class="m-val" id="m-shape">—</span>
+                </div>
+                <div class="metric-box">
+                  <span class="m-lbl">Type</span>
+                  <span class="m-val" id="m-type">—</span>
+                </div>
+                <div class="metric-box">
+                  <span class="m-lbl">SNR vs Orig</span>
+                  <span class="m-val" id="m-snr">—</span>
+                </div>
+                <div class="metric-box">
+                  <span class="m-lbl" id="m-extra-lbl">Time</span>
+                  <span class="m-val" id="m-extra-val">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inspector-footer">
+            <button class="btn-pill" id="btn-undo" title="Undo last operation">Undo</button>
+            <button class="btn-pill" id="btn-reset" title="Reset to original image">Reset</button>
+            <button class="btn-pill primary" id="btn-download" title="Download lossless PNG">Download PNG</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Camera Capture Modal -->
+    <div class="camera-modal hidden" id="camera-modal">
+      <div class="camera-dialog">
+        <div class="camera-head">
+          <div class="brand">
+            <div class="brand-mark" style="width:30px;height:30px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </div>
+            <div>
+              <h3 style="font-size:0.96rem;font-weight:800;">Camera Studio</h3>
+              <span style="font-size:0.68rem;color:var(--text-muted);">Capture a live photo and apply any filter instantly</span>
+            </div>
+          </div>
+          <button class="icon-btn" id="btn-camera-close" title="Close Camera">✕</button>
+        </div>
+
+        <div class="camera-stage">
+          <video id="camera-video" autoplay playsinline muted class="mirrored"></video>
+          <img id="camera-snapshot" class="hidden" alt="Captured Snapshot" />
+          <div class="camera-countdown hidden" id="camera-countdown">3</div>
+        </div>
+
+        <div class="camera-footer">
+          <div class="camera-options">
+            <label class="check-row"><input type="checkbox" id="camera-mirror" checked /> <span>Mirror</span></label>
+            <label class="check-row"><input type="checkbox" id="camera-timer" /> <span>3s Timer</span></label>
+          </div>
+          <div class="camera-btns">
+            <button class="btn-pill hidden" id="btn-camera-retake">Retake</button>
+            <button class="btn-pill primary" id="btn-camera-capture">Capture Photo</button>
+            <button class="btn-pill primary hidden" id="btn-camera-use">Use Photo &amp; Filter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="/static/app.js?v=4"></script>
+  </body>
+</html>
