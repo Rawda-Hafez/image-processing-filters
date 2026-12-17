@@ -1,36 +1,56 @@
-# Vision Lab — Interactive Image Processing Studio
+<div align="center">
 
-A modern, full-stack **Digital Image Processing Studio** built with **FastAPI**, **NumPy / scikit-image**, and a zero-dependency **HTML/CSS/JS** web interface. It brings **37+ interactive image processing filters**, real-time 256-bin histograms, kernel matrix previews, live camera capture, and step-by-step filter chaining into a sleek desktop-ready web studio.
+# 🎨 Vision Lab — Interactive Image Processing Studio
+
+**A modern, full-stack Digital Image Processing Studio with 37+ real-time filters, live 256-bin histograms, kernel matrix previews, camera capture, and step-by-step filter chaining.**
+
+[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
+[![scikit-image](https://img.shields.io/badge/scikit--image-FF6F00?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-image.org/)
+[![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)](https://scipy.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
+
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
+[![Filters](https://img.shields.io/badge/Filters-37%2B_Interactive-blueviolet?style=for-the-badge)](#implemented-filters--techniques)
+[![Zero CDN](https://img.shields.io/badge/Frontend-Zero_CDN-success?style=for-the-badge)](#)
+
+</div>
 
 ---
 
-## Key Features
+> [!NOTE]
+> **Single-Source-of-Truth Hot-Reload Architecture:** All filter implementations live inside `CS303_Image_Processing_Project.ipynb` (tagged `gui-setup` / `gui-filter`). The lightweight bridge (`image_processor.py`) dynamically compiles and hot-reloads modified notebook cells into FastAPI with **zero code duplication**.
 
-- **37+ Interactive Filters Across 8 Modules** — Covers everything from channel extraction and point arithmetic to 2D spatial convolution, morphological operations, Otsu segmentation, Floyd–Steinberg error-diffusion dithering, and 5-stage Canny edge detection.
-- **Single-Source-of-Truth Hot-Reload Architecture** — Filter implementations live inside `CS303_Image_Processing_Project.ipynb` (tagged `gui-setup` / `gui-filter`). The lightweight bridge (`image_processor.py`) dynamically compiles and hot-reloads modified notebook cells into FastAPI with zero code duplication.
-- **Interactive Comparison Viewport**
+---
+
+## ✨ Key Features
+
+- 🧩 **37+ Interactive Filters Across 8 Modules** — Channel extraction, point arithmetic, histogram stretching, image blending, 2D spatial convolution, morphological operations, Otsu segmentation, Floyd–Steinberg dithering, and 5-stage Canny edge detection.
+- 🔍 **Interactive Comparison Viewport**
   - **Split Slider:** Drag-to-compare *Before vs. After* overlay.
   - **Side-by-Side & Output Only:** Clean dual or full-canvas inspection.
   - **2×2 RGB Quad View:** Simultaneous Original, Red, Green, and Blue channel visualization.
   - **Zoom & Pixel Inspector:** `Fit`, `2×`, and `4×` zoom with live `(x, y)` coordinates and RGB/intensity readout.
-- **Pipeline & History Controls**
-  - **Chain Filters vs. Single on Original** modes.
-  - **Arrow Stepper (`Step Back` / `Next Filter`)**, **Undo / Redo** stack, **Reset**, and lossless **PNG Download**.
-- **Real-Time Telemetry & Explainability**
+- ⛓️ **Pipeline & History Controls** — Switch between **Chain Filters** and **Single on Original**, navigate with **Step Back / Next Filter**, **Undo / Redo**, **Reset**, and lossless **PNG Download**.
+- 📊 **Real-Time Telemetry & Explainability**
   - Live **256-bin Intensity Histogram** (*Output Only* or *Before vs. After* overlay).
   - Live **Kernel / Structuring Element Matrix** preview and mathematical formula card for every operation.
   - **SNR (dB)** quality metric, **Otsu Optimal Threshold ($T^*$)** readout, and execution time in milliseconds.
-- **Camera Studio & Themes** — Built-in webcam capture with optional **Mirror** and **3s Timer**, drag-and-drop image upload, built-in sample images, and **Dark / Light** studio themes with zero external CDN dependencies.
+- 📸 **Camera Studio & Themes** — Built-in webcam capture with optional **Mirror** and **3s Timer**, drag-and-drop image upload, built-in sample images, and **Dark / Light** studio themes with zero external CDN dependencies.
 
 ---
 
-## Implemented Filters & Techniques
+## 🧪 Implemented Filters & Techniques
 
 | Module | Operations (37 Interactive UI Filters) |
 | :--- | :--- |
 | **1. Image Basics** | Grayscale (Average), Grayscale (Weighted Luminance `0.30R + 0.59G + 0.11B`), Manual Binary Thresholding, Red / Green / Blue Channel Extraction (True RGB & Intensity), All 3 RGB Channels (2×2 Quad) |
 | **2. Point Operations** | Addition (`+C`), Subtraction (`-C`), Multiplication (`×C`), Division (`÷C`), Photographic Complement / Negative (`255 - x`), Signed Brightness Adjustment, Solarize (Dark / Bright selective inversion) |
-| **3. Histogram & Blending** | Histogram Computation (256-bin), Contrast / Histogram Stretching, Image Blending (Addition), Weighted Blending (`α·I₁ + (1-α)·I₂`), Image Subtraction (`|I₁ - I₂|` & Clipped) |
+| **3. Histogram & Blending** | Histogram Computation (256-bin), Contrast / Histogram Stretching, Image Blending (Addition), Weighted Blending (`α·I₁ + (1-α)·I₂`), Image Subtraction (`\|I₁ - I₂\|` & Clipped) |
 | **4. Neighborhood Operations** | Mean Filter, Median Filter, Min Filter (Salt removal), Max Filter (Pepper removal) — configurable odd window size & zero-padding |
 | **5. Spatial Filtering & Convolution** | Average Smoothing (`1/k²`), Gaussian Smoothing (`σ`), Sharpen (`3×3`), Laplacian Edge (`3×3`), Emboss (`3×3`), Custom Odd-Square Kernel Convolution (`convolve_custom`) |
 | **6. Image Restoration** | Salt & Pepper Impulse Noise Generator (configurable ratio & seed), Salt & Pepper Restoration (Median) with live **SNR (dB)** evaluation |
@@ -39,7 +59,18 @@ A modern, full-stack **Digital Image Processing Studio** built with **FastAPI**,
 
 ---
 
-## Architecture & Project Structure
+## 🛠️ Tech Stack & Tools
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend & API** | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Uvicorn](https://img.shields.io/badge/Uvicorn-499848?style=flat-square&logo=gunicorn&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white) ![Pillow](https://img.shields.io/badge/Pillow-3776AB?style=flat-square&logo=python&logoColor=white) |
+| **Image Processing & Math** | ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![scikit-image](https://img.shields.io/badge/scikit--image-FF6F00?style=flat-square&logo=scikit-learn&logoColor=white) ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square) |
+| **Frontend Studio** | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Canvas API](https://img.shields.io/badge/Canvas_API-FF5722?style=flat-square) |
+| **Notebook & Launcher** | ![Jupyter](https://img.shields.io/badge/Jupyter_Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white) ![Windows](https://img.shields.io/badge/Batch_Launcher-0078D6?style=flat-square&logo=windows&logoColor=white) |
+
+---
+
+## 📁 Project Structure
 
 ```text
 ├── app.py                              # FastAPI backend & REST endpoints (/api/health, /api/sample, /api/analyze, /api/process)
@@ -57,15 +88,7 @@ A modern, full-stack **Digital Image Processing Studio** built with **FastAPI**,
 
 ---
 
-## Tech Stack
-
-- **Backend:** Python 3.10+, FastAPI, Uvicorn, Pydantic, Pillow
-- **Image Processing & Math:** NumPy, scikit-image, SciPy, OpenCV, Matplotlib
-- **Frontend:** Vanilla HTML5, CSS3, JavaScript (ES6+, Canvas API, MediaDevices Camera API)
-
----
-
-## Quick Start
+## 🚀 Quick Start
 
 ### 1. Clone the Repository
 ```bash
@@ -86,11 +109,13 @@ pip install -r requirements.txt
 ```bash
 uvicorn app:app --host 127.0.0.1 --port 8000
 ```
-Then open **`http://127.0.0.1:8000`** in your browser.
+
+> [!TIP]
+> Open **`http://127.0.0.1:8000`** in your browser once the server starts to explore the interactive studio!
 
 ---
 
-## REST API Overview
+## 🔌 REST API Overview
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
