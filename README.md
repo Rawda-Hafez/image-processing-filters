@@ -1,126 +1,77 @@
+<a name="top"></a>
 <div align="center">
-
-# 🎨 Vision Lab — Interactive Image Processing Studio
-
-**A modern, full-stack Digital Image Processing Studio with 37+ real-time filters, live 256-bin histograms, kernel matrix previews, camera capture, and step-by-step filter chaining.**
-
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
-[![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
-[![scikit-image](https://img.shields.io/badge/scikit--image-FF6F00?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-image.org/)
-[![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=for-the-badge&logo=scipy&logoColor=white)](https://scipy.org/)
-[![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
-
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
-[![Filters](https://img.shields.io/badge/Filters-37%2B_Interactive-blueviolet?style=for-the-badge)](#implemented-filters--techniques)
-[![Zero CDN](https://img.shields.io/badge/Frontend-Zero_CDN-success?style=for-the-badge)](#)
-
+<img src="./assets/vl-hero.svg" alt="CS303 Vision Lab — Interactive Image Processing Studio" width="100%"><img src="./assets/vl-highlights.svg" alt="Vision Lab Metrics — 37+ Filters, 8 Modules, 256-bin Histogram, 0 CDNs" width="100%"><img src="./assets/vl-pipeline.svg" alt="Single-Source-of-Truth Hot-Reload Pipeline" width="100%"><img src="./assets/vl-modules.svg" alt="8 Interactive Filter Modules" width="100%"><img src="./assets/vl-footer.svg" alt="CS303 Vision Lab Footer" width="100%">
+<br/>
+<p><sub><b>Sample Outputs</b> &nbsp;·&nbsp; <a href="CS303_Filters_Summary.pdf"><b>📄 Filters Summary PDF</b></a> &nbsp;·&nbsp; <a href="CS303_Image_Processing_Project.ipynb"><b>📓 Source Notebook</b></a></sub></p>
+<img src="sample_outputs/chelsea_rgb.png" alt="Sample RGB Output" width="32%" />
+<img src="sample_outputs/chelsea_gray_weighted.png" alt="Sample Weighted Grayscale Output" width="32%" />
+<img src="sample_outputs/three_binary.png" alt="Sample Binary Output" width="32%" />
 </div>
 
----
+<br/>
 
-> [!NOTE]
-> **Single-Source-of-Truth Hot-Reload Architecture:** All filter implementations live inside `CS303_Image_Processing_Project.ipynb` (tagged `gui-setup` / `gui-filter`). The lightweight bridge (`image_processor.py`) dynamically compiles and hot-reloads modified notebook cells into FastAPI with **zero code duplication**.
+<details>
+<summary><sub><b>✦ &nbsp; Q U I C K &nbsp; S T A R T &nbsp; ( 1 - C L I C K &nbsp; &amp; &nbsp; T E R M I N A L )</b></sub></summary>
+<br/>
 
----
-
-## ✨ Key Features
-
-- 🧩 **37+ Interactive Filters Across 8 Modules** — Channel extraction, point arithmetic, histogram stretching, image blending, 2D spatial convolution, morphological operations, Otsu segmentation, Floyd–Steinberg dithering, and 5-stage Canny edge detection.
-- 🔍 **Interactive Comparison Viewport**
-  - **Split Slider:** Drag-to-compare *Before vs. After* overlay.
-  - **Side-by-Side & Output Only:** Clean dual or full-canvas inspection.
-  - **2×2 RGB Quad View:** Simultaneous Original, Red, Green, and Blue channel visualization.
-  - **Zoom & Pixel Inspector:** `Fit`, `2×`, and `4×` zoom with live `(x, y)` coordinates and RGB/intensity readout.
-- ⛓️ **Pipeline & History Controls** — Switch between **Chain Filters** and **Single on Original**, navigate with **Step Back / Next Filter**, **Undo / Redo**, **Reset**, and lossless **PNG Download**.
-- 📊 **Real-Time Telemetry & Explainability**
-  - Live **256-bin Intensity Histogram** (*Output Only* or *Before vs. After* overlay).
-  - Live **Kernel / Structuring Element Matrix** preview and mathematical formula card for every operation.
-  - **SNR (dB)** quality metric, **Otsu Optimal Threshold ($T^*$)** readout, and execution time in milliseconds.
-- 📸 **Camera Studio & Themes** — Built-in webcam capture with optional **Mirror** and **3s Timer**, drag-and-drop image upload, built-in sample images, and **Dark / Light** studio themes with zero external CDN dependencies.
-
----
-
-## 🧪 Implemented Filters & Techniques
-
-| Module | Operations (37 Interactive UI Filters) |
-| :--- | :--- |
-| **1. Image Basics** | Grayscale (Average), Grayscale (Weighted Luminance `0.30R + 0.59G + 0.11B`), Manual Binary Thresholding, Red / Green / Blue Channel Extraction (True RGB & Intensity), All 3 RGB Channels (2×2 Quad) |
-| **2. Point Operations** | Addition (`+C`), Subtraction (`-C`), Multiplication (`×C`), Division (`÷C`), Photographic Complement / Negative (`255 - x`), Signed Brightness Adjustment, Solarize (Dark / Bright selective inversion) |
-| **3. Histogram & Blending** | Histogram Computation (256-bin), Contrast / Histogram Stretching, Image Blending (Addition), Weighted Blending (`α·I₁ + (1-α)·I₂`), Image Subtraction (`\|I₁ - I₂\|` & Clipped) |
-| **4. Neighborhood Operations** | Mean Filter, Median Filter, Min Filter (Salt removal), Max Filter (Pepper removal) — configurable odd window size & zero-padding |
-| **5. Spatial Filtering & Convolution** | Average Smoothing (`1/k²`), Gaussian Smoothing (`σ`), Sharpen (`3×3`), Laplacian Edge (`3×3`), Emboss (`3×3`), Custom Odd-Square Kernel Convolution (`convolve_custom`) |
-| **6. Image Restoration** | Salt & Pepper Impulse Noise Generator (configurable ratio & seed), Salt & Pepper Restoration (Median) with live **SNR (dB)** evaluation |
-| **7. Morphological Operations** | Dilation, Erosion, Opening, Closing — configurable Structuring Element size & shape (`Square`, `Disk`, `Cross`) + optional Otsu pre-binarization |
-| **8. Segmentation & Dithering** | Otsu Automatic Thresholding, Floyd–Steinberg Error-Diffusion Dithering (`7/16, 3/16, 5/16, 1/16`), 5-Stage Canny Edge Detector (Gaussian → Sobel → NMS → Double Threshold → Hysteresis) |
-
----
-
-## 🛠️ Tech Stack & Tools
-
-| Layer | Technologies |
-| :--- | :--- |
-| **Backend & API** | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Uvicorn](https://img.shields.io/badge/Uvicorn-499848?style=flat-square&logo=gunicorn&logoColor=white) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white) ![Pillow](https://img.shields.io/badge/Pillow-3776AB?style=flat-square&logo=python&logoColor=white) |
-| **Image Processing & Math** | ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![scikit-image](https://img.shields.io/badge/scikit--image-FF6F00?style=flat-square&logo=scikit-learn&logoColor=white) ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat-square&logo=scipy&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square) |
-| **Frontend Studio** | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Canvas API](https://img.shields.io/badge/Canvas_API-FF5722?style=flat-square) |
-| **Notebook & Launcher** | ![Jupyter](https://img.shields.io/badge/Jupyter_Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white) ![Windows](https://img.shields.io/badge/Batch_Launcher-0078D6?style=flat-square&logo=windows&logoColor=white) |
-
----
-
-## 📁 Project Structure
-
-```text
-├── app.py                              # FastAPI backend & REST endpoints (/api/health, /api/sample, /api/analyze, /api/process)
-├── image_processor.py                  # Dynamic notebook bridge loader with mtime-based hot-reload
-├── CS303_Image_Processing_Project.ipynb# Single-source-of-truth filter implementations, math formulas & visual demos
-├── static/
-│   ├── index.html                      # Studio workbench layout & Camera Studio modal
-│   ├── styles.css                      # Dark & Light studio themes (zero external CSS/font CDNs)
-│   └── app.js                          # Interactive state, pipeline stack, histogram canvas, pixel inspector & API client
-├── sample_outputs/                     # Sample exported outputs (RGB, weighted grayscale, binary)
-├── CS303_Filters_Summary.pdf           # Quick-reference filter formulas & summary guide
-├── requirements.txt                    # Pinned Python dependencies
-└── run_gui.bat                         # One-click Windows launcher
-```
-
----
-
-## 🚀 Quick Start
-
-### 1. Clone the Repository
-```bash
+```powershell
 git clone https://github.com/Rawda-Hafez/image-processing-filters.git
 cd image-processing-filters
-```
-
-### 2. Create a Virtual Environment & Install Dependencies
-```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### 3. Launch the Web Studio
 - **Windows (One-Click):** Double-click `run_gui.bat`
-- **Terminal / Cross-Platform:**
-```bash
-uvicorn app:app --host 127.0.0.1 --port 8000
-```
+- **Terminal / Cross-Platform:** `uvicorn app:app --host 127.0.0.1 --port 8000`
+- Open **`http://127.0.0.1:8000`** in your browser.
 
-> [!TIP]
-> Open **`http://127.0.0.1:8000`** in your browser once the server starts to explore the interactive studio!
+</details>
 
----
+<details>
+<summary><sub><b>✦ &nbsp; A L L &nbsp; 3 7 + &nbsp; F I L T E R S &nbsp; &amp; &nbsp; T E C H N I Q U E S</b></sub></summary>
+<br/>
 
-## 🔌 REST API Overview
+| Module | Operations (37 Interactive UI Filters) |
+| :--- | :--- |
+| **1. Image Basics** | Grayscale (Average &amp; Weighted `0.30R + 0.59G + 0.11B`), Manual Binary Thresholding, R/G/B Channel Extraction, 2×2 RGB Quad View |
+| **2. Point Operations** | Addition (`+C`), Subtraction (`-C`), Multiplication (`×C`), Division (`÷C`), Complement (`255 - x`), Brightness, Solarize |
+| **3. Histogram &amp; Blending** | 256-bin Histogram, Contrast Stretching, Blending, Weighted Blending (`α·I₁ + (1-α)·I₂`), Image Subtraction |
+| **4. Neighborhood Ops** | Mean, Median, Min (Salt removal), Max (Pepper removal) with odd window size &amp; zero-padding |
+| **5. Spatial Convolution** | Average (`1/k²`), Gaussian (`σ`), Sharpen (`3×3`), Laplacian Edge (`3×3`), Emboss (`3×3`), Custom Kernel |
+| **6. Image Restoration** | Salt &amp; Pepper Impulse Noise Generator, Median Restoration with live **SNR (dB)** |
+| **7. Morphology** | Dilation, Erosion, Opening, Closing (`Square`, `Disk`, `Cross` structuring elements) |
+| **8. Segmentation &amp; Dithering** | Otsu Automatic Thresholding, Floyd–Steinberg Dithering, 5-Stage Canny Edge Detector |
+
+</details>
+
+<details>
+<summary><sub><b>✦ &nbsp; R E S T &nbsp; A P I &nbsp; &amp; &nbsp; P R O J E C T &nbsp; S T R U C T U R E</b></sub></summary>
+<br/>
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/` | Serves the Vision Lab web studio interface |
-| `GET` | `/api/health` | Checks server status & number of loaded notebook filter cells |
-| `GET` | `/api/sample/{sample_key}` | Loads built-in samples (`chelsea`, `camera`, `coins`, `horse`, `coffee`, `astronaut`, `moon`, `demo_*`) |
-| `POST` | `/api/analyze` | Analyzes an uploaded base64 image and returns metadata + 256-bin histogram |
-| `POST` | `/api/process` | Executes any filter operation and returns processed PNG, SNR, Otsu $T$, histograms & kernel preview |
+| `GET` | `/api/health` | Checks server status &amp; loaded notebook filter cells |
+| `GET` | `/api/sample/{sample_key}` | Loads built-in samples (`chelsea`, `camera`, `coins`, `horse`, `coffee`, `astronaut`, `moon`) |
+| `POST` | `/api/analyze` | Returns image metadata + 256-bin histogram |
+| `POST` | `/api/process` | Runs any filter and returns processed PNG, SNR, Otsu $T$, histograms &amp; kernel preview |
+
+```text
+├── app.py                               # FastAPI backend & REST endpoints
+├── image_processor.py                   # Dynamic notebook bridge with mtime hot-reload
+├── CS303_Image_Processing_Project.ipynb # Single-source-of-truth filter implementations
+├── static/                              # Studio UI (index.html, styles.css, app.js — zero CDNs)
+├── sample_outputs/                      # Exported preview images
+├── assets/                              # README showcase SVGs
+├── CS303_Filters_Summary.pdf            # Quick-reference formulas guide
+└── run_gui.bat                          # One-click Windows launcher
+```
+
+</details>
+
+<br/>
+
+<div align="center">
+  <a href="#top"><sub>↑ Back to Top</sub></a>
+</div>
