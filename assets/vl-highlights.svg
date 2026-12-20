@@ -1,0 +1,16 @@
+<svg width="900" height="148" viewBox="0 0 900 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>.serif { font-family: Georgia, 'Times New Roman', serif; } .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }</style>
+  <rect x="8" y="0" width="884" height="148" fill="#080d1a"/><line x1="8" y1="0" x2="8" y2="148" stroke="#d4af37" stroke-opacity="0.38" stroke-width="1.3"/><line x1="892" y1="0" x2="892" y2="148" stroke="#d4af37" stroke-opacity="0.38" stroke-width="1.3"/><line x1="8" y1="0.5" x2="892" y2="0.5" stroke="#d4af37" stroke-opacity="0.2" stroke-width="1"/>
+  <rect x="48" y="24" width="188" height="96" rx="14" fill="#0d1528" stroke="#d4af37" stroke-opacity="0.3"/>
+  <text x="142" y="68" text-anchor="middle" class="serif" font-size="32" fill="#f4d160">37+</text>
+  <text x="142" y="92" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="1.4" fill="#94a3b8">INTERACTIVE FILTERS</text>
+  <rect x="252" y="24" width="188" height="96" rx="14" fill="#0d1528" stroke="#d4af37" stroke-opacity="0.3"/>
+  <text x="346" y="68" text-anchor="middle" class="serif" font-size="32" fill="#38bdf8">08</text>
+  <text x="346" y="92" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="1.4" fill="#94a3b8">FILTER MODULES</text>
+  <rect x="456" y="24" width="188" height="96" rx="14" fill="#0d1528" stroke="#d4af37" stroke-opacity="0.3"/>
+  <text x="550" y="68" text-anchor="middle" class="serif" font-size="32" fill="#f4d160">256</text>
+  <text x="550" y="92" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="1.4" fill="#94a3b8">BIN LIVE HISTOGRAM</text>
+  <rect x="660" y="24" width="192" height="96" rx="14" fill="#0d1528" stroke="#d4af37" stroke-opacity="0.3"/>
+  <text x="756" y="68" text-anchor="middle" class="serif" font-size="32" fill="#34d399">0</text>
+  <text x="756" y="92" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="1.4" fill="#94a3b8">EXTERNAL CDNS</text>
+</svg>
